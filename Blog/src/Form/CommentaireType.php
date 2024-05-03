@@ -14,6 +14,7 @@ class CommentaireType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
+
             ->add('description')
             ->add('pseudo')
             ->add('article', EntityType::class, [
