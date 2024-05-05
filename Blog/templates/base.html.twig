@@ -4,15 +4,40 @@
         <meta charset="UTF-8">
         <title>{% block title %}Welcome!{% endblock %}</title>
 
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/axentix@0.5.3/dist/css/axentix.min.css">
-        {% block stylesheets %}{% endblock %}
-        <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+        {% block stylesheets %}
+            <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+        {% endblock %}
 
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
+            <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+            <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
         {% endblock %}
     </head>
+
+    <header>
+        <div>
+            <nav id="nav" class="navbar">
+                <ul class="menuHeader">
+                    {% for item in menuItems() %}
+                        <li><a id="MenuHeader" href="{{ path(item.route) }}">{{ item.label }}</a>&nbsp;&nbsp; &nbsp;</li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+
     <body>
-        {% block body %}{% endblock %}
+
+
+
+            {% block body %}
+
+            {% endblock %}
     </body>
+
 </html>

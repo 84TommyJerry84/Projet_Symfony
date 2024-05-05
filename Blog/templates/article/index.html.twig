@@ -3,12 +3,13 @@
 {% block title %}Article index{% endblock %}
 
 {% block body %}
-    <h1>Article index</h1>
+<div class="form">
+    <h1>Liste des articles</h1>
 
     <table class="table">
         <thead>
             <tr>
-                <th>Id</th>
+                <th>N°</th>
                 <th>Titre</th>
                 <th>Description</th>
                 <th>Pseudo</th>
@@ -23,8 +24,8 @@
                 <td>{{ article.description }}</td>
                 <td>{{ article.pseudo }}</td>
                 <td>
-                    <a href="{{ path('app_article_show', {'id': article.id}) }}">show</a>
-                    <a href="{{ path('app_article_edit', {'id': article.id}) }}">edit</a>
+                    <a href="{{ path('app_article_show', {'id': article.id}) }}">Voir</a>
+                    <a href="{{ path('app_article_edit', {'id': article.id}) }}">Modifier</a>
                 </td>
             </tr>
         {% else %}
@@ -35,5 +36,6 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_article_new') }}">Create new</a>
+    <a href="{{ path('app_article_new') }}">Créer un article</a>
+</div>
 {% endblock %}

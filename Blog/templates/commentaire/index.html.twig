@@ -3,12 +3,13 @@
 {% block title %}Commentaire index{% endblock %}
 
 {% block body %}
-    <h1>Commentaire index</h1>
+<div class="form">
+    <h1>Commentaire</h1>
 
     <table class="table">
         <thead>
             <tr>
-                <th>Id</th>
+                <th>N°</th>
                 <th>Description</th>
                 <th>Pseudo</th>
                 <th>actions</th>
@@ -21,8 +22,8 @@
                 <td>{{ commentaire.description }}</td>
                 <td>{{ commentaire.pseudo }}</td>
                 <td>
-                    <a href="{{ path('app_commentaire_show', {'id': commentaire.id}) }}">show</a>
-                    <a href="{{ path('app_commentaire_edit', {'id': commentaire.id}) }}">edit</a>
+                    <a href="{{ path('app_commentaire_show', {'id': commentaire.id}) }}">Voir</a>
+                    <a href="{{ path('app_commentaire_edit', {'id': commentaire.id}) }}">Modifier</a>
                 </td>
             </tr>
         {% else %}
@@ -33,5 +34,6 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_commentaire_new') }}">Create new</a>
+    <a href="{{ path('app_commentaire_new') }}">Ajouter un nouveau commentaire</a>
+</div>
 {% endblock %}

@@ -17,10 +17,7 @@ class CommentaireType extends AbstractType
 
             ->add('description')
             ->add('pseudo')
-            ->add('article', EntityType::class, [
-                'class' => Article::class,
-                'choice_label' => 'titre',
-            ])
+
         ;
     }
 
